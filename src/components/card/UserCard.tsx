@@ -17,6 +17,8 @@ import Image from "next/image";
 import React from "react";
 import { motion } from "motion/react";
 
+import { PROFILE_IMAGE } from "@/lib/seo";
+
 /**
  * @component UserCard
  * @description Renders a card with avatar, name, and title.
@@ -31,8 +33,8 @@ export const UserCard = () => {
       >
         <div className="absolute inset-0 bg-accent opacity-30 rounded-full animate-pulse" />
         <Image
-          src="https://avatars1.githubusercontent.com/u/175678329?v=4"
-          alt="David"
+          src={PROFILE_IMAGE}
+          alt="David Heffler"
           width={128}
           height={128}
           priority
