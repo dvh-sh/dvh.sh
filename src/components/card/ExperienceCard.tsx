@@ -55,7 +55,18 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
             {String(exp.title ?? "")}
           </h3>
           <p className="text-lg text-ctp-text font-bold mt-1">
-            {String(exp.company ?? "")}
+            {exp.url ? (
+              <a
+                href={exp.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent underline underline-offset-4"
+              >
+                {String(exp.company ?? "")}
+              </a>
+            ) : (
+              String(exp.company ?? "")
+            )}
           </p>
         </div>
         <div className="text-right">

@@ -32,6 +32,8 @@ export interface Profile {
 export interface Experience {
   title: string;
   company: string;
+  /** Optional link for the company name. */
+  url?: string;
   type: string; // e.g., "Full-time", "Self-employed", "Part-time"
   startDate: string; // e.g., "2024-03" or "Sep 2024"
   endDate: string; // e.g., "Present" or "2025-01"
