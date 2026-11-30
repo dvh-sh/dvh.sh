@@ -59,9 +59,9 @@ export const personLd = (profile: Profile) => ({
   name: profile.name,
   url: SITE_URL,
   image: `${SITE_URL}${PROFILE_IMAGE}`,
-  jobTitle: "Founder & Lead Engineer, Cerberus",
+  jobTitle: "Co-Founder & CEO, Cerberus",
   description:
-    "Full-stack software engineer in the Los Angeles Metropolitan Area. Builds web apps and backend systems with TypeScript, Next.js, Java, and Python. Founder of Cerberus.",
+    "Full-stack software engineer in the Los Angeles Metropolitan Area. Builds web apps and backend systems with TypeScript, Next.js, Java, and Python. Co-founder and CEO of Cerberus.",
   disambiguatingDescription:
     "Full-stack software engineer based in California (Inland Empire), specializing in TypeScript, Next.js, Java, and Python.",
   email: profile.email ? `mailto:${profile.email}` : undefined,
