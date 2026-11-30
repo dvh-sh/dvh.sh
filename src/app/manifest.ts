@@ -31,7 +31,7 @@ const manifest = (): MetadataRoute.Manifest => {
     icons: [
       {
         src: "/icons/icon.png",
-        sizes: "1840x1840",
+        sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },

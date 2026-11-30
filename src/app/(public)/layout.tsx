@@ -102,8 +102,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${SITE_URL}/icons/icon.png`,
-        width: 1200,
-        height: 630,
+        width: 512,
+        height: 512,
         alt: "David Heffler",
       },
     ],
@@ -118,7 +118,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   icons: {
     icon: "/favicon.ico",
-    apple: "/icons/icon.png",
+    apple: "/icons/apple-icon.png",
   },
 };
 
