@@ -7,14 +7,14 @@
  *
  * @description
  * JSON-LD structured data helpers (Person, WebSite, BlogPosting, Recipe, ImageObject).
- * Person/author references use a stable @id (https://www.dvh.sh/#person) so search
+ * Person/author references use a stable @id (https://dvh.sh/#person) so search
  * engines can build a consistent entity graph across pages.
  */
 
 import type { Profile, Post } from "@/types";
 import type { Photo } from "@/types/photography";
 
-export const SITE_URL = "https://www.dvh.sh";
+export const SITE_URL = "https://dvh.sh";
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 const TWITTER_URL = "https://twitter.com/david_dvhsh";

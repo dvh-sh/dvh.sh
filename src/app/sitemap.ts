@@ -17,7 +17,7 @@ import { getSortedPostsData } from "@/lib/posts";
 import { getPhotos } from "@/lib/photos";
 
 const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
-  const baseUrl = process.env.PRODUCTION_URL || "https://www.dvh.sh";
+  const baseUrl = process.env.PRODUCTION_URL || "https://dvh.sh";
 
   const [blogPosts, cookingPosts, photos] = await Promise.all([
     getSortedPostsData(false),

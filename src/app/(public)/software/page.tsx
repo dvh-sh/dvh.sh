@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "Software — David Heffler",
     description:
       "Apps, dotfiles, and developer tools David uses and ships — categorized with install commands.",
-    url: "https://www.dvh.sh/software",
+    url: "https://dvh.sh/software",
     type: "website",
   },
 };

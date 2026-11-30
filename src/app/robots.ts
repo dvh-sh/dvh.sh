@@ -12,7 +12,7 @@
 import type { MetadataRoute } from "next";
 
 const robots = (): MetadataRoute.Robots => {
-  const baseUrl = process.env.PRODUCTION_URL || "https://www.dvh.sh";
+  const baseUrl = process.env.PRODUCTION_URL || "https://dvh.sh";
 
   return {
     rules: [

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: "Blog — David Heffler",
     description:
       "Engineering posts on full-stack development, backend systems, infrastructure, and the occasional deep dive.",
-    url: "https://www.dvh.sh/blog",
+    url: "https://dvh.sh/blog",
     type: "website",
   },
 };

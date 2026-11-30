@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: "Cooking — David Heffler",
     description:
       "Recipes and technique notes — desserts, savory plates, and weekend experiments with weights and timings.",
-    url: "https://www.dvh.sh/cooking",
+    url: "https://dvh.sh/cooking",
     type: "website",
   },
 };
