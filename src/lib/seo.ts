@@ -15,6 +15,7 @@ import type { Profile, Post } from "@/types";
 import type { Photo } from "@/types/photography";
 
 export const SITE_URL = "https://dvh.sh";
+export const PROFILE_IMAGE = "/profile.jpg";
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 const TWITTER_URL = "https://twitter.com/david_dvhsh";
@@ -57,10 +58,10 @@ export const personLd = (profile: Profile) => ({
   "@id": PERSON_ID,
   name: profile.name,
   url: SITE_URL,
-  image: `${SITE_URL}/icons/icon.png`,
-  jobTitle: "Software Engineer",
+  image: `${SITE_URL}${PROFILE_IMAGE}`,
+  jobTitle: "Founder & Lead Engineer, Cerberus",
   description:
-    "Full-stack software engineer in the Los Angeles Metropolitan Area. Builds web apps and backend systems with TypeScript, Next.js, Java, and Python. Founder of VANE.",
+    "Full-stack software engineer in the Los Angeles Metropolitan Area. Builds web apps and backend systems with TypeScript, Next.js, Java, and Python. Founder of Cerberus.",
   disambiguatingDescription:
     "Full-stack software engineer based in California (Inland Empire), specializing in TypeScript, Next.js, Java, and Python.",
   email: profile.email ? `mailto:${profile.email}` : undefined,
@@ -78,12 +79,15 @@ export const personLd = (profile: Profile) => ({
   },
   worksFor: {
     "@type": "Organization",
-    name: "VANE",
+    "@id": "https://cps.sh/#organization",
+    name: "Cerberus",
+    url: "https://cps.sh",
   },
   sameAs: [
     ensureUrl(profile.github),
     ensureUrl(profile.linkedin),
     TWITTER_URL,
+    "https://cps.sh/team",
   ].filter((s): s is string => Boolean(s)),
   knowsAbout: [
     "Software Engineering",
@@ -95,6 +99,10 @@ export const personLd = (profile: Profile) => ({
     "E-Commerce Platforms",
     "Java",
     "Python",
+    "Software protection",
+    "Reverse engineering",
+    "OSINT",
+    "Anti-tamper",
   ],
 });
 
@@ -133,7 +141,7 @@ export const blogPostingLd = (
     dateModified: published,
     author: { "@id": PERSON_ID },
     publisher: { "@id": PERSON_ID },
-    image: `${SITE_URL}/icons/icon.png`,
+    image: `${SITE_URL}${PROFILE_IMAGE}`,
     url,
     mainEntityOfPage: url,
     inLanguage: "en-US",
@@ -153,7 +161,7 @@ export const recipeLd = (post: Post, slug: string) => {
     description: post.excerpt,
     datePublished: safeIsoDate(post.date),
     author: { "@id": PERSON_ID },
-    image: `${SITE_URL}/icons/icon.png`,
+    image: `${SITE_URL}${PROFILE_IMAGE}`,
     url,
     recipeCategory: post.type,
     recipeCuisine: post.origin,
