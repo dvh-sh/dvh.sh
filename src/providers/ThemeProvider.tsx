@@ -46,7 +46,6 @@ interface ThemeProviderProps {
  * @description A provider component that manages the application's theme.
  */
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-  const [mounted, setMounted] = useState(false);
   const [theme, setTheme] = useState<Catppuccin["flavor"]>("mocha");
   const [accent, setAccent] = useState<string>("pink");
 
@@ -101,13 +100,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
       setVar("--accent-color", accentColor.hex);
     }
 
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- mount guard so children only render once CSS vars are written
-    setMounted(true);
   }, [theme, accent]);
-
-  if (!mounted) {
-    return null;
-  }
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme, accent, setAccent }}>

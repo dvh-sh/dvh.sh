@@ -143,7 +143,7 @@ const RootLayout = async ({
   ]);
 
   return (
-    <html lang="en">
+    <html lang="en" className="mocha dark" suppressHydrationWarning>
       <head>
         <link rel="canonical" href={SITE_URL} />
         <meta name="theme-color" content="#1e1e2e" />
