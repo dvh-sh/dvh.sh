@@ -110,24 +110,3 @@ export const safeSegments = (
   }
 };
 
-/**
- * @function splitForPdf
- * @description Splits text into parts according to keyword regex for PDF rendering.
- * @param {string} text - Source string
- * @param {RegExp | null} regex - Compiled keyword regex
- * @returns {string[]} Parts (alternating normal/keyword tokens)
- */
-export const splitForPdf = (text: string, regex: RegExp | null): string[] => {
-  if (!regex || !text) return [text ?? ""];
-  const parts: string[] = [];
-  let last = 0;
-  let m: RegExpExecArray | null;
-  while ((m = regex.exec(text)) !== null) {
-    const start = m.index;
-    if (start > last) parts.push(text.slice(last, start));
-    parts.push(m[0]);
-    last = start + m[0].length;
-  }
-  if (last < text.length) parts.push(text.slice(last));
-  return parts;
-};
