@@ -57,6 +57,23 @@ const range = (text = "") => {
   return { startDate: startDate || undefined, endDate: endDate || undefined };
 };
 
+type Education = NonNullable<PortfolioData["education"]>[number];
+
+/**
+ * Short version only: degrees of the same type at the same school over the
+ * same dates become one line ("AS, Mathematics & Computer Science").
+ */
+const mergeDegrees = (list: Education[]) => {
+  const out: Education[] = [];
+  for (const e of list) {
+    const [type, ...area] = e.degree.split(", ");
+    const twin = out.find((o) => o.school === e.school && o.dates === e.dates && o.degree.split(", ")[0] === type);
+    if (twin && area.length) twin.degree = `${twin.degree} & ${area.join(", ")}`;
+    else out.push({ ...e });
+  }
+  return out;
+};
+
 export function toJsonResume(data: PortfolioData, extended: boolean) {
   const p = data.profile;
   const works = (data.works ?? []).filter((w) => extended || (w.link && w.shortResume !== false));
@@ -113,7 +130,7 @@ export function toJsonResume(data: PortfolioData, extended: boolean) {
         highlights: extended ? x.highlights ?? [] : [],
       })),
     skills: groups.filter(([, list]) => list?.length).map(([name, list]) => ({ name, keywords: names(list) })),
-    education: (data.education ?? []).map((e) => {
+    education: (extended ? data.education ?? [] : mergeDegrees(data.education ?? [])).map((e) => {
       const [studyType, ...area] = e.degree.split(", ");
       const { startDate, endDate } = range(e.dates);
       // Still enrolled: say so, as the old PDF's "Expected" label did.
