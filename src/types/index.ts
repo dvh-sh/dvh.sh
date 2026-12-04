@@ -67,6 +67,8 @@ export interface Work {
   technologies: string[];
   link: string;
   date: string; // Display range (e.g., "Sep 2024 - Oct 2024")
+  /** false keeps the engagement off the short PDF only. */
+  shortResume?: boolean;
 }
 
 /**

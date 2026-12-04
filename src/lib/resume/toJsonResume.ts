@@ -59,7 +59,7 @@ const range = (text = "") => {
 
 export function toJsonResume(data: PortfolioData, extended: boolean) {
   const p = data.profile;
-  const works = (data.works ?? []).filter((w) => extended || w.link);
+  const works = (data.works ?? []).filter((w) => extended || (w.link && w.shortResume !== false));
   const skills = data.skills ?? {};
   const groups = [
     ["Languages", skills.programmingLanguages],
