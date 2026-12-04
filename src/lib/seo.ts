@@ -59,11 +59,11 @@ export const personLd = (profile: Profile) => ({
   name: profile.name,
   url: SITE_URL,
   image: `${SITE_URL}${PROFILE_IMAGE}`,
-  jobTitle: "Co-Founder & CEO, Cerberus",
+  jobTitle: "Founder, CERBERUS",
   description:
-    "Full-stack software engineer in the Los Angeles Metropolitan Area. Builds web apps and backend systems with TypeScript, Next.js, Java, and Python. Co-founder and CEO of Cerberus.",
+    "Full-stack software engineer in the Los Angeles Metropolitan Area. Builds web apps and backend systems with TypeScript, Next.js, Java, and Python. Founder of CERBERUS, DRM and anti-tamper for commercial software.",
   disambiguatingDescription:
-    "Full-stack software engineer based in California (Inland Empire), specializing in TypeScript, Next.js, Java, and Python.",
+    "Full-stack software engineer in the Los Angeles Metropolitan Area, working in TypeScript, Next.js, Java, and Python.",
   email: profile.email ? `mailto:${profile.email}` : undefined,
   address: profile.location
     ? {
@@ -80,7 +80,7 @@ export const personLd = (profile: Profile) => ({
   worksFor: {
     "@type": "Organization",
     "@id": "https://cps.sh/#organization",
-    name: "Cerberus",
+    name: "CERBERUS",
     url: "https://cps.sh",
   },
   sameAs: [
@@ -88,6 +88,7 @@ export const personLd = (profile: Profile) => ({
     ensureUrl(profile.linkedin),
     TWITTER_URL,
     "https://cps.sh/team",
+    "https://www.linkedin.com/company/cpssh",
   ].filter((s): s is string => Boolean(s)),
   knowsAbout: [
     "Software Engineering",

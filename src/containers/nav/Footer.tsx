@@ -50,9 +50,30 @@ export const Footer: React.FC<FooterProps> = ({ gitHash }) => {
           <p className="text-xs font-mono transform hover:-skew-x-6 transition-transform duration-300">
             &copy; 2024 - {currentYear} dvh.sh | All Rights Reserved
           </p>
-          <p className="text-xs font-bold uppercase tracking-wider">
-            Hello from ☀️ SoCal
-          </p>
+          <nav
+            aria-label="Contact"
+            className="flex items-center gap-3 text-xs font-bold uppercase tracking-wider"
+          >
+            <a href="mailto:david@dvh.sh" className="hover:text-accent">
+              david@dvh.sh
+            </a>
+            <a
+              href="https://github.com/dvhsh"
+              rel="me noopener noreferrer"
+              target="_blank"
+              className="hover:text-accent"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/dvhsh/"
+              rel="me noopener noreferrer"
+              target="_blank"
+              className="hover:text-accent"
+            >
+              LinkedIn
+            </a>
+          </nav>
           <div className="relative" ref={popupRef}>
             <button
               type="button"

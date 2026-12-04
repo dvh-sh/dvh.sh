@@ -56,6 +56,7 @@ const tech: Tech[] = [
     color: "text-ctp-red",
     icon: "FaJava",
   },
+  { slug: "rust", title: "Rust", color: "text-ctp-peach", icon: "SiRust" },
   {
     slug: "cplusplus",
     title: "C++",

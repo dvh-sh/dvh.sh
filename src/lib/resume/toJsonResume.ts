@@ -7,16 +7,44 @@
  * @description
  * Portfolio data as a JSON Resume (https://jsonresume.org/schema), for the
  * Dokimasia render API. The short version keeps each job's first sentence and
- * one bullet with a number in it; the extended version keeps everything.
+ * one bullet with a number in it, plus bullets that back the skills list; the extended version keeps everything.
  */
 
 import type { PortfolioData } from "@/types";
 import { getTechBySlug } from "@/utils/tech.utils";
 
-/** The first bullet with a standalone count ("45 event", "20+"), so each job keeps one concrete metric. */
-const metricBullet = (bullets: string[] = []) => {
-  const hit = bullets.find((b) => /(?:^|\s)\d[\d,]*(?:\+|%|-|\s)/.test(b));
-  return hit ? [hit] : [];
+const METRIC = /(?:^|\s)\d[\d,]*(?:\+|%|-|\s)/;
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const mentions = (bullet: string, skill: string) =>
+  new RegExp(`(?:^|[^\\w+#])${escape(skill)}(?![\\w+#])`, "i").test(bullet);
+
+/**
+ * Short-version bullets for one job: the first bullet with a standalone count
+ * ("45 event", "20+"), then up to two bullets that name listed skills no
+ * earlier bullet named. Without these, a skill like PostgreSQL sits in the
+ * skills list with no job to back it, and graders flag it as unsupported.
+ * `uncovered` is shared across jobs and shrinks as bullets are picked.
+ */
+const shortBullets = (bullets: string[] = [], uncovered: Set<string>) => {
+  const picked: string[] = [];
+  const take = (b: string) => {
+    picked.push(b);
+    for (const s of Array.from(uncovered)) if (mentions(b, s)) uncovered.delete(s);
+  };
+  const metric = bullets.find((b) => METRIC.test(b));
+  if (metric) take(metric);
+  for (let i = 0; i < 2; i++) {
+    let best: string | undefined;
+    let gain = 0;
+    for (const b of bullets) {
+      if (picked.includes(b)) continue;
+      const g = Array.from(uncovered).filter((s) => mentions(b, s)).length;
+      if (g > gain) [best, gain] = [b, g];
+    }
+    if (!best) break;
+    take(best);
+  }
+  return bullets.filter((b) => picked.includes(b));
 };
 
 const firstSentence = (text: string) => text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
@@ -41,6 +69,8 @@ export function toJsonResume(data: PortfolioData, extended: boolean) {
     ["AI Tools", skills.aiTools],
   ] as const;
 
+  const uncovered = new Set(groups.flatMap(([, list]) => names(list)));
+
   return {
     basics: {
       name: p?.name,
@@ -60,7 +90,7 @@ export function toJsonResume(data: PortfolioData, extended: boolean) {
       startDate: e.startDate,
       endDate: e.endDate,
       summary: e.description ? (extended ? e.description : firstSentence(e.description)) : undefined,
-      highlights: extended ? e.bullets ?? [] : metricBullet(e.bullets),
+      highlights: extended ? e.bullets ?? [] : shortBullets(e.bullets, uncovered),
       ...(e.clientWork && works.length
         ? {
             engagementsTitle: extended ? "Client Work" : "Select Client Engagements",
