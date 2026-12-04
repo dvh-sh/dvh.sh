@@ -3,37 +3,44 @@
  * @author David (https://dvh.sh)
  *
  * @created Sun, Aug 25 2025
- * @updated Thu, Oct 01 2026
+ * @updated Thu, Dec 03 2026
  *
  * @description
- * API endpoint for exporting resume as PDF using @react-pdf/renderer.
+ * Resume PDF export. The portfolio data becomes a JSON Resume and the Dokimasia
+ * render API (https://api.dokimasia.cc) turns it into a PDF.
  */
 
-import React from "react";
 import { NextResponse, type NextRequest } from "next/server";
-import { renderToStream } from "@react-pdf/renderer";
-import { PDFResume } from "@/components/resume/PDFResume";
 import { fetchPortfolioData } from "@/lib/portfolioCache";
+import { toJsonResume } from "@/lib/resume/toJsonResume";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
+const API = "https://api.dokimasia.cc/v1/render";
+
 /**
  * @function GET
- * @description Generates and streams a PDF resume from portfolio data.
  * @param {NextRequest} req - `?version=extended` for the full resume; short otherwise
- * @returns {Promise<NextResponse>} Streamed PDF response
+ * @returns {Promise<NextResponse>} The PDF
  */
 export const GET = async (req: NextRequest): Promise<NextResponse> => {
   try {
-    const data = await fetchPortfolioData();
-
-    // PDFResume returns a <Document />
     const extended = req.nextUrl.searchParams.get("version") === "extended";
-    const element = React.createElement(PDFResume, { data, extended });
-    const pdfStream = await renderToStream(element as any);
-
-    return new NextResponse(pdfStream as any, {
+    const resume = toJsonResume(await fetchPortfolioData(), extended);
+    const key = process.env.DOKIMASIA_API_KEY;
+    const res = await fetch(API, {
+      method: "POST",
+      headers: { "content-type": "application/json", ...(key ? { authorization: `Bearer ${key}` } : {}) },
+      body: JSON.stringify(resume),
+      signal: AbortSignal.timeout(20_000),
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      console.error("PDF export failed:", res.status, await res.text());
+      return new NextResponse("Failed to generate PDF", { status: 502 });
+    }
+    return new NextResponse(res.body, {
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="david_heffler_resume${extended ? "_extended" : ""}.pdf"`,
