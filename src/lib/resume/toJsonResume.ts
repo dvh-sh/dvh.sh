@@ -85,7 +85,9 @@ export function toJsonResume(data: PortfolioData, extended: boolean) {
     skills: groups.filter(([, list]) => list?.length).map(([name, list]) => ({ name, keywords: names(list) })),
     education: (data.education ?? []).map((e) => {
       const [studyType, ...area] = e.degree.split(", ");
-      return { institution: e.school, studyType, area: area.join(", ") || undefined, ...range(e.dates) };
+      const { startDate, endDate } = range(e.dates);
+      // Still enrolled: say so, as the old PDF's "Expected" label did.
+      return { institution: e.school, studyType, area: area.join(", ") || undefined, startDate, endDate: e.expected && endDate ? `${endDate} (expected)` : endDate };
     }),
     meta: {
       dokimasia: {
